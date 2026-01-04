@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Collection members - Lecture publique, écriture publique pour création
+    match /members/{memberId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false; // Uniquement via admin (à configurer plus tard)
+    }
+    
+    // Collection settings - Lecture publique, écriture restreinte
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if false; // Uniquement via admin (à configurer plus tard)
+    }
+  }
+}

@@ -1,0 +1,14 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /photos/{folder}/{fileName} {
+      // Autoriser upload pour tous (max 5MB, images uniquement)
+      allow write: if request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      
+      // Autoriser lecture pour tous
+      allow read: if true;
+    }
+  }
+}
