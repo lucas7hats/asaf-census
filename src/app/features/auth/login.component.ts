@@ -92,7 +92,16 @@ export class LoginComponent {
     } catch (err: any) {
       const errorMsg = err?.message || 'Erreur de connexion';
       console.error('Login error:', errorMsg);
-      this.error = errorMsg;
+      // Make error messages clearer
+      if (errorMsg.includes('Email et mot de passe')) {
+        this.error = 'Veuillez remplir l\'email et le mot de passe';
+      } else if (errorMsg.includes('n\'existe pas')) {
+        this.error = errorMsg;
+      } else if (errorMsg.includes('Mot de passe')) {
+        this.error = errorMsg;
+      } else {
+        this.error = 'Erreur de connexion. Essayez: lucas7hats@gmail.com / admin';
+      }
     }
   }
 }

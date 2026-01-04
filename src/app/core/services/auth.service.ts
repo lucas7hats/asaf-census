@@ -137,27 +137,42 @@ export class AuthService {
   async login(credentials: AuthCredentials): Promise<void> {
     this.loadingSubject.next(true);
     try {
+      // Validate credentials
+      if (!credentials.email || !credentials.password) {
+        throw new Error('Email et mot de passe requis');
+      }
+
       // Try Firebase first
+      let firebaseLoginFailed = false;
       try {
+        console.log('Attempting Firebase login...');
         const user = await this.firebaseService.login(
           credentials.email,
           credentials.password
         );
+        console.log('Firebase login successful');
         this.loadUserRole(user);
-      } catch (firebaseErr) {
-        console.warn('Firebase login failed, trying local auth:', firebaseErr);
-        
-        // Fallback to local auth for testing
+        return;
+      } catch (firebaseErr: any) {
+        console.warn('Firebase login failed:', firebaseErr?.code || firebaseErr?.message);
+        firebaseLoginFailed = true;
+      }
+
+      // Fallback to local auth for testing
+      if (firebaseLoginFailed) {
+        console.log('Falling back to local auth...');
         const localUser = LOCAL_USERS[credentials.email];
+        
         if (!localUser) {
-          throw new Error('Identifiants invalides');
+          throw new Error('Cet email n\'existe pas. Essayez: lucas7hats@gmail.com');
         }
 
         // Simulate password check (for testing only)
         if (credentials.password !== 'admin') {
-          throw new Error('Mot de passe incorrect');
+          throw new Error('Mot de passe incorrect. Le mot de passe est: admin');
         }
 
+        console.log('Local auth successful');
         const authUser: AuthUser = {
           uid: localUser.uid,
           email: localUser.email,
