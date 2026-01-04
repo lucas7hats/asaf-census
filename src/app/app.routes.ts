@@ -3,8 +3,23 @@ import { adminGuard, authGuard } from './core/guards/auth.guard';
 import { AdminLayoutComponent } from './features/admin/admin.layout';
 import { AdminDashboardComponent } from './features/admin/dashboard/dashboard.component';
 import { MembersListComponent } from './features/admin/members/members-list.component';
+import { MemberDetailComponent } from './features/admin/members/member-detail.component';
+import { MemberFormComponent } from './features/admin/members/member-form.component';
+import { PostsListComponent } from './features/admin/posts/posts-list.component';
+import { CardsComponent } from './features/admin/cards/cards.component';
+import { ExportsComponent } from './features/admin/exports/exports.component';
+import { LoginComponent } from './features/auth/login.component';
+import { UnauthorizedComponent } from './features/auth/unauthorized.component';
 
 export const routes: Routes = [
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'unauthorized',
+    component: UnauthorizedComponent
+  },
   {
     path: 'admin',
     component: AdminLayoutComponent,
@@ -20,52 +35,30 @@ export const routes: Routes = [
       },
       {
         path: 'members/:id',
-        loadComponent: () =>
-          import('./features/admin/members/member-detail.component').then(
-            m => m.MemberDetailComponent
-          )
+        component: MemberDetailComponent
       },
       {
         path: 'members/new',
-        loadComponent: () =>
-          import('./features/admin/members/member-form.component').then(
-            m => m.MemberFormComponent
-          )
+        component: MemberFormComponent
       },
       {
         path: 'posts',
-        loadComponent: () =>
-          import('./features/admin/posts/posts-list.component').then(
-            m => m.PostsListComponent
-          )
+        component: PostsListComponent
       },
       {
         path: 'cards',
-        loadComponent: () =>
-          import('./features/admin/cards/cards.component').then(
-            m => m.CardsComponent
-          )
+        component: CardsComponent
       },
       {
         path: 'exports',
-        loadComponent: () =>
-          import('./features/admin/exports/exports.component').then(
-            m => m.ExportsComponent
-          )
+        component: ExportsComponent
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
       }
     ]
-  },
-  {
-    path: 'login',
-    loadComponent: () =>
-      import('./features/auth/login.component').then(m => m.LoginComponent)
-  },
-  {
-    path: 'unauthorized',
-    loadComponent: () =>
-      import('./features/auth/unauthorized.component').then(
-        m => m.UnauthorizedComponent
-      )
   },
   {
     path: '',

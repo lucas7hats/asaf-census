@@ -1,8 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-admin-layout',
@@ -11,19 +12,27 @@ import { Router } from '@angular/router';
   templateUrl: './admin.layout.html',
   styleUrls: ['./admin.layout.css']
 })
-export class AdminLayoutComponent implements OnInit {
+export class AdminLayoutComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private destroy$ = new Subject<void>();
 
   currentUser$ = this.authService.currentUser$;
 
   ngOnInit(): void {
     // Verify user is authenticated
-    this.authService.isAuthenticated$.subscribe(isAuth => {
-      if (!isAuth) {
-        this.router.navigate(['/login']);
-      }
-    });
+    this.authService.isAuthenticated$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(isAuth => {
+        if (!isAuth) {
+          this.router.navigate(['/login']);
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   async logout(): Promise<void> {
