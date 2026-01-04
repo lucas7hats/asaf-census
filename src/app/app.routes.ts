@@ -10,8 +10,13 @@ import { CardsComponent } from './features/admin/cards/cards.component';
 import { ExportsComponent } from './features/admin/exports/exports.component';
 import { LoginComponent } from './features/auth/login.component';
 import { UnauthorizedComponent } from './features/auth/unauthorized.component';
+import { WelcomeComponent } from './features/public/welcome.component';
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent
+  },
   {
     path: 'login',
     component: LoginComponent
@@ -61,12 +66,14 @@ export const routes: Routes = [
     ]
   },
   {
-    path: '',
-    redirectTo: 'admin/dashboard',
-    pathMatch: 'full'
+    path: 'form',
+    loadComponent: () =>
+      import('./features/public/census-form/census-form.component').then(
+        m => m.CensusFormComponent
+      )
   },
   {
     path: '**',
-    redirectTo: 'admin/dashboard'
+    redirectTo: ''
   }
 ];
