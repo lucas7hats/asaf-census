@@ -74,14 +74,25 @@ export class LoginComponent {
   error: string | null = null;
 
   async onSubmit(): Promise<void> {
-    if (!this.form.valid) return;
+    console.log('Form valid?', this.form.valid);
+    console.log('Form value:', this.form.value);
+    
+    if (!this.form.valid) {
+      console.warn('Form is invalid');
+      this.error = 'Veuillez remplir tous les champs correctement';
+      return;
+    }
 
     this.error = null;
     try {
+      console.log('Attempting login with:', this.form.value.email);
       await this.authService.login(this.form.value as any);
+      console.log('Login successful, navigating to admin');
       this.router.navigate(['/admin/dashboard']);
     } catch (err: any) {
-      this.error = err.message || 'Erreur de connexion';
+      const errorMsg = err?.message || 'Erreur de connexion';
+      console.error('Login error:', errorMsg);
+      this.error = errorMsg;
     }
   }
 }

@@ -5,6 +5,21 @@ import { AuthUser, AuthCredentials, ROLES } from '../models/auth.model';
 import { User } from '@angular/fire/auth';
 import { map, switchMap } from 'rxjs/operators';
 
+interface LocalAuthUser {
+  uid: string;
+  email: string;
+  role: 'super_admin' | 'admin' | 'editor' | 'viewer';
+}
+
+// Utilisateurs en local pour testing
+const LOCAL_USERS: Record<string, LocalAuthUser> = {
+  'lucas7hats@gmail.com': {
+    uid: 'user-lucas7hats',
+    email: 'lucas7hats@gmail.com',
+    role: 'super_admin'
+  }
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -36,54 +51,123 @@ export class AuthService {
   }
 
   private initializeAuth(): void {
-    this.firebaseService.getCurrentUser().subscribe(user => {
-      if (user) {
-        // Récupérer le rôle depuis Firestore
-        this.loadUserRole(user);
-      } else {
-        this.currentUserSubject.next(null);
+    try {
+      this.firebaseService.getCurrentUser().subscribe({
+        next: user => {
+          if (user) {
+            this.loadUserRole(user);
+          } else {
+            // Check localStorage for local auth
+            const savedUser = localStorage.getItem('asaf_user');
+            if (savedUser) {
+              try {
+                const authUser = JSON.parse(savedUser) as AuthUser;
+                this.currentUserSubject.next(authUser);
+              } catch (e) {
+                this.currentUserSubject.next(null);
+              }
+            }
+          }
+        },
+        error: err => {
+          console.error('Firebase getCurrentUser error:', err);
+          // Check localStorage on Firebase error
+          const savedUser = localStorage.getItem('asaf_user');
+          if (savedUser) {
+            try {
+              const authUser = JSON.parse(savedUser) as AuthUser;
+              this.currentUserSubject.next(authUser);
+            } catch (e) {
+              this.currentUserSubject.next(null);
+            }
+          }
+        }
+      });
+    } catch (err) {
+      console.error('Auth initialization error:', err);
+      // Check localStorage on init error
+      const savedUser = localStorage.getItem('asaf_user');
+      if (savedUser) {
+        try {
+          const authUser = JSON.parse(savedUser) as AuthUser;
+          this.currentUserSubject.next(authUser);
+        } catch (e) {
+          this.currentUserSubject.next(null);
+        }
       }
-    });
+    }
   }
 
   private loadUserRole(user: User): void {
-    this.firebaseService
-      .getDocument<{ role: string }>('users', user.uid)
-      .subscribe(
-        doc => {
-          const authUser: AuthUser = {
-            uid: user.uid,
-            email: user.email || '',
-            displayName: user.displayName || undefined,
-            photoURL: user.photoURL || undefined,
-            role: (doc?.role as any) || 'viewer',
-            createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
-          };
-          this.currentUserSubject.next(authUser);
-        },
-        () => {
-          // Document doesn't exist, use default role
-          const authUser: AuthUser = {
-            uid: user.uid,
-            email: user.email || '',
-            displayName: user.displayName || undefined,
-            photoURL: user.photoURL || undefined,
-            role: 'viewer',
-            createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
-          };
-          this.currentUserSubject.next(authUser);
-        }
-      );
+    try {
+      this.firebaseService
+        .getDocument<{ role: string }>('users', user.uid)
+        .subscribe({
+          next: doc => {
+            const authUser: AuthUser = {
+              uid: user.uid,
+              email: user.email || '',
+              displayName: user.displayName || undefined,
+              photoURL: user.photoURL || undefined,
+              role: (doc?.role as any) || 'viewer',
+              createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
+            };
+            this.currentUserSubject.next(authUser);
+            localStorage.setItem('asaf_user', JSON.stringify(authUser));
+          },
+          error: () => {
+            // Document doesn't exist, use default role
+            const authUser: AuthUser = {
+              uid: user.uid,
+              email: user.email || '',
+              displayName: user.displayName || undefined,
+              photoURL: user.photoURL || undefined,
+              role: 'viewer',
+              createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
+            };
+            this.currentUserSubject.next(authUser);
+            localStorage.setItem('asaf_user', JSON.stringify(authUser));
+          }
+        });
+    } catch (err) {
+      console.error('Load user role error:', err);
+    }
   }
 
   async login(credentials: AuthCredentials): Promise<void> {
     this.loadingSubject.next(true);
     try {
-      const user = await this.firebaseService.login(
-        credentials.email,
-        credentials.password
-      );
-      this.loadUserRole(user);
+      // Try Firebase first
+      try {
+        const user = await this.firebaseService.login(
+          credentials.email,
+          credentials.password
+        );
+        this.loadUserRole(user);
+      } catch (firebaseErr) {
+        console.warn('Firebase login failed, trying local auth:', firebaseErr);
+        
+        // Fallback to local auth for testing
+        const localUser = LOCAL_USERS[credentials.email];
+        if (!localUser) {
+          throw new Error('Identifiants invalides');
+        }
+
+        // Simulate password check (for testing only)
+        if (credentials.password !== 'admin') {
+          throw new Error('Mot de passe incorrect');
+        }
+
+        const authUser: AuthUser = {
+          uid: localUser.uid,
+          email: localUser.email,
+          role: localUser.role,
+          createdAt: new Date()
+        };
+
+        this.currentUserSubject.next(authUser);
+        localStorage.setItem('asaf_user', JSON.stringify(authUser));
+      }
     } catch (error) {
       console.error('Login error:', error);
       throw error;
@@ -95,8 +179,13 @@ export class AuthService {
   async logout(): Promise<void> {
     this.loadingSubject.next(true);
     try {
-      await this.firebaseService.logout();
+      try {
+        await this.firebaseService.logout();
+      } catch (err) {
+        console.warn('Firebase logout error:', err);
+      }
       this.currentUserSubject.next(null);
+      localStorage.removeItem('asaf_user');
     } catch (error) {
       console.error('Logout error:', error);
       throw error;
