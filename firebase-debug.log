@@ -1,0 +1,31 @@
+[debug] [2026-01-04T23:13:12.016Z] ----------------------------------------------------------------------
+[debug] [2026-01-04T23:13:12.019Z] Command:       /Users/macbookpro/.nvm/versions/node/v22.21.1/bin/node /Users/macbookpro/.bun/bin/firebase deploy --only hosting --force
+[debug] [2026-01-04T23:13:12.020Z] CLI Version:   15.1.0
+[debug] [2026-01-04T23:13:12.020Z] Platform:      darwin
+[debug] [2026-01-04T23:13:12.020Z] Node Version:  v22.21.1
+[debug] [2026-01-04T23:13:12.020Z] Time:          Mon Jan 05 2026 00:13:12 GMT+0100 (Central European Standard Time)
+[debug] [2026-01-04T23:13:12.020Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-01-04T23:13:13.768Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-01-04T23:13:13.768Z] > authorizing via signed-in user (lucas7hats@gmail.com)
+[debug] [2026-01-04T23:13:13.768Z] [iam] checking project asaf-census for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-01-04T23:13:13.769Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:13.769Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:13.770Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/asaf-census:testIamPermissions [none]
+[debug] [2026-01-04T23:13:13.770Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/asaf-census:testIamPermissions x-goog-quota-user=projects/asaf-census
+[debug] [2026-01-04T23:13:13.770Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/asaf-census:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-01-04T23:13:14.442Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/asaf-census:testIamPermissions 200
+[debug] [2026-01-04T23:13:14.442Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/asaf-census:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-01-04T23:13:14.443Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:14.443Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:14.443Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/asaf-census [none]
+[debug] [2026-01-04T23:13:14.717Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/asaf-census 200
+[debug] [2026-01-04T23:13:14.717Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/asaf-census {"projectId":"asaf-census","projectNumber":"969481485662","displayName":"asaf-census","name":"projects/asaf-census","resources":{"hostingSite":"asaf-census"},"state":"ACTIVE","etag":"1_db45bb36-70ab-49bb-919c-db6c544b8594"}
+[info] 
+[info] === Deploying to 'asaf-census'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-01-04T23:13:14.721Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:14.721Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:14.721Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions [none]
+[debug] [2026-01-04T23:13:14.721Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
