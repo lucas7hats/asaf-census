@@ -1,0 +1,68 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-gray-900">ASAF Census Admin</h1>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-600">{{ (currentUser$ | async)?.email }}</span>
+        <button
+          (click)="logout()"
+          class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+        >
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Sidebar Navigation -->
+    <div class="flex gap-8">
+      <aside class="w-48">
+        <nav class="space-y-2">
+          <a
+            routerLink="/admin/dashboard"
+            routerLinkActive="bg-orange-100 text-orange-700"
+            class="block px-4 py-2 rounded transition"
+          >
+            📊 Dashboard
+          </a>
+          <a
+            routerLink="/admin/members"
+            routerLinkActive="bg-orange-100 text-orange-700"
+            class="block px-4 py-2 rounded transition"
+          >
+            👥 Gestion Membres
+          </a>
+          <a
+            routerLink="/admin/posts"
+            routerLinkActive="bg-orange-100 text-orange-700"
+            class="block px-4 py-2 rounded transition"
+          >
+            🏢 Postes/Rôles
+          </a>
+          <a
+            routerLink="/admin/cards"
+            routerLinkActive="bg-orange-100 text-orange-700"
+            class="block px-4 py-2 rounded transition"
+          >
+            🎫 Cartes PVC
+          </a>
+          <a
+            routerLink="/admin/exports"
+            routerLinkActive="bg-orange-100 text-orange-700"
+            class="block px-4 py-2 rounded transition"
+          >
+            📥 Exports
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Content area -->
+      <main class="flex-1">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>

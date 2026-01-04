@@ -1,0 +1,128 @@
+<div class="space-y-6">
+  <!-- Header with search & filters -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold">Gestion des Membres</h2>
+      <button
+        routerLink="/admin/members/new"
+        class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700"
+      >
+        + Ajouter Membre
+      </button>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <input
+        type="text"
+        placeholder="Rechercher..."
+        (input)="onSearch($event)"
+        class="px-4 py-2 border rounded"
+      />
+      <select
+        (change)="onFilterChange('statut', $event)"
+        class="px-4 py-2 border rounded"
+      >
+        <option value="">Tous statuts</option>
+        <option value="actif">Actif</option>
+        <option value="inactif">Inactif</option>
+        <option value="en_attente">En attente</option>
+      </select>
+      <select
+        (change)="onFilterChange('sexe', $event)"
+        class="px-4 py-2 border rounded"
+      >
+        <option value="">Tous genres</option>
+        <option value="M">Homme</option>
+        <option value="F">Femme</option>
+      </select>
+      <select
+        (change)="onFilterChange('pays', $event)"
+        class="px-4 py-2 border rounded"
+      >
+        <option value="">Tous pays</option>
+        <option *ngFor="let country of uniqueCountries" [value]="country">
+          {{ country }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="loading$ | async" class="text-center py-8">
+    <p class="text-gray-600">Chargement...</p>
+  </div>
+
+  <!-- Members Table -->
+  <div *ngIf="!(loading$ | async)" class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Photo</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Nom</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Email</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Pays</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Poste ASAF</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Statut</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let member of (members$ | async)">
+            <tr class="border-b hover:bg-gray-50">
+              <td class="px-6 py-4">
+                <img
+                  *ngIf="member.photoUrl"
+                  [src]="member.photoUrl"
+                  alt="Photo"
+                  class="w-10 h-10 rounded-full object-cover"
+                />
+                <div
+                  *ngIf="!member.photoUrl"
+                  class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center"
+                >
+                  📷
+                </div>
+              </td>
+              <td class="px-6 py-4 font-medium">{{ member.nomComplet }}</td>
+              <td class="px-6 py-4 text-sm">{{ member.email }}</td>
+              <td class="px-6 py-4 text-sm">{{ member.paysResidence }}</td>
+              <td class="px-6 py-4 text-sm">{{ member.posteAsaf }}</td>
+              <td class="px-6 py-4">
+                <span
+                  [class]="getStatusClass(member.statut)"
+                  class="px-2 py-1 rounded text-xs font-semibold"
+                >
+                  {{ member.statut }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm space-x-2">
+                <a
+                  [routerLink]="['/admin/members', member.id]"
+                  class="text-orange-600 hover:text-orange-800"
+                >
+                  Voir
+                </a>
+                <button
+                  (click)="deleteMember(member.id)"
+                  class="text-red-600 hover:text-red-800"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div
+      *ngIf="!(members$ | async)?.length"
+      class="text-center py-8 text-gray-500"
+    >
+      Aucun membre trouvé
+    </div>
+  </div>
+</div>
