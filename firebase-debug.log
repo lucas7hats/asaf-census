@@ -29,3 +29,310 @@
 [debug] [2026-01-04T23:13:14.721Z] Checked if tokens are valid: true, expires at: 1767569356742
 [debug] [2026-01-04T23:13:14.721Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions [none]
 [debug] [2026-01-04T23:13:14.721Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-01-04T23:13:15.785Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions 200
+[debug] [2026-01-04T23:13:15.785Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/asaf-census/versions {"name":"projects/969481485662/sites/asaf-census/versions/3e31fd27084e6bfd","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[asaf-census]: beginning deploy... 
+[info] i  hosting[asaf-census]: found 6 files in dist/frontend/browser 
+[debug] [2026-01-04T23:13:15.796Z] [hosting] uploading with 200 concurrency
+[debug] [2026-01-04T23:13:15.839Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:15.839Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:15.839Z] [hosting] hash cache [ZGlzdC9mcm9udGVuZC9icm93c2Vy] stored for 6 files
+[debug] [2026-01-04T23:13:15.839Z] [hosting][hash queue][FINAL] {"max":37,"min":1,"avg":9.333333333333334,"active":0,"complete":6,"success":6,"errored":0,"retried":0,"total":6,"elapsed":40}
+[debug] [2026-01-04T23:13:15.840Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/969481485662/sites/asaf-census/versions/3e31fd27084e6bfd:populateFiles [none]
+[debug] [2026-01-04T23:13:15.840Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/969481485662/sites/asaf-census/versions/3e31fd27084e6bfd:populateFiles {"files":{"/favicon.ico":"8f1fc0f94ae643bb8757c3cb49f69bf6cb2228f632cb77c7e47d8ee3995d88a7","/index.html":"77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da","/chunk-E4KTO6IP.js":"ed14562f3913aded448ac99f42afff000e76c37d61d973a3b4f554dd7e0857c5","/styles-ONZPHAPX.css":"34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443","/main-3MFSRFHW.js":"55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0","/chunk-X56BFGZR.js":"ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea"}}
+[debug] [2026-01-04T23:13:16.025Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/969481485662/sites/asaf-census/versions/3e31fd27084e6bfd:populateFiles 200
+[debug] [2026-01-04T23:13:16.025Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/969481485662/sites/asaf-census/versions/3e31fd27084e6bfd:populateFiles {"uploadRequiredHashes":["77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da","ed14562f3913aded448ac99f42afff000e76c37d61d973a3b4f554dd7e0857c5","34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443","55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0","ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files"}
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.026Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.027Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.027Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.027Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.027Z] Checked if tokens are valid: true, expires at: 1767569356742
+[debug] [2026-01-04T23:13:16.027Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da [none]
+[debug] [2026-01-04T23:13:16.027Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da [stream]
+[debug] [2026-01-04T23:13:16.028Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ed14562f3913aded448ac99f42afff000e76c37d61d973a3b4f554dd7e0857c5 [none]
+[debug] [2026-01-04T23:13:16.029Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ed14562f3913aded448ac99f42afff000e76c37d61d973a3b4f554dd7e0857c5 [stream]
+[debug] [2026-01-04T23:13:16.030Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443 [none]
+[debug] [2026-01-04T23:13:16.030Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443 [stream]
+[debug] [2026-01-04T23:13:16.031Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0 [none]
+[debug] [2026-01-04T23:13:16.031Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0 [stream]
+[debug] [2026-01-04T23:13:16.032Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea [none]
+[debug] [2026-01-04T23:13:16.032Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea [stream]
+[debug] [2026-01-04T23:13:16.034Z] [hosting][populate queue][FINAL] {"max":189,"min":189,"avg":189,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":196}
+[debug] [2026-01-04T23:13:16.034Z] [hosting] uploads queued: 5
+[debug] [2026-01-04T23:13:17.099Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443 200
+[debug] [2026-01-04T23:13:17.099Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/34b1bc5a25df66e454b9eea98c6620e12198dfd1ce7ec317471c6d3511bb4443 [stream]
+[debug] [2026-01-04T23:13:17.143Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea 200
+[debug] [2026-01-04T23:13:17.144Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/ce1ccd323bda87288502564994a428d0ff330267643a63810d0604fb80eaa4ea [stream]
+[debug] [2026-01-04T23:13:17.235Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0 200
+[debug] [2026-01-04T23:13:17.235Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/55a905888b968a4d16f90273b7be8fcc896acaf50d9020d5faef7ad8b69794f0 [stream]
+[debug] [2026-01-04T23:13:17.393Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da 200
+[debug] [2026-01-04T23:13:17.394Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/asaf-census/versions/3e31fd27084e6bfd/files/77246b4ece33c07e53b11b9faf931af4e575afa5910cd938bae9fa8aa584c1da [stream]
+[debug] [2026-01-04T23:20:00.602Z] Error: read EIO
+    at TTY.onStreamRead (node:internal/stream_base_commons:216:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.604Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.605Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.605Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.606Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.606Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.607Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.607Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.608Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.609Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.609Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Object.clearLine (node:internal/readline/callbacks:107:17)
+    at WriteStream.clearLine (node:tty:158:19)
+    at Ora.clear (/Users/macbookpro/.bun/install/global/node_modules/ora/index.js:272:16)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.611Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.611Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.612Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.612Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.613Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.613Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.613Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.614Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.616Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-01-04T23:20:00.626Z] Error: write EIO
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:966:11)
+    at Socket._write (node:net:978:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (/Users/macbookpro/.bun/install/global/node_modules/winston/lib/winston/transports/console.js:87:23)
+    at Console._write (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/modern.js:103:17)
+    at doWrite (/Users/macbookpro/.bun/install/global/node_modules/winston-transport/node_modules/readable-stream/lib/_stream_writable.js:390:139)
+[error] 
+[error] Error: An unexpected error has occurred.
