@@ -22,14 +22,10 @@ jobs:
           bun-version: latest
 
       - name: 📦 Install dependencies
-        run: |
-          cd frontend
-          bun install
+        run: bun install
 
       - name: 🏗️ Build Angular app
-        run: |
-          cd frontend
-          bun run build --configuration production
+        run: bun run build --configuration production
 
       - name: 🚀 Deploy to Firebase Hosting
         if: github.ref == 'refs/heads/main'
