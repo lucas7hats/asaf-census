@@ -107,12 +107,18 @@ export class AuthService {
         .getDocument<{ role: string }>('users', user.uid)
         .subscribe({
           next: doc => {
+            // Hardcode super_admin role for test user
+            let role = doc?.role as any || 'viewer';
+            if (user.email === 'lucas7hats@gmail.com') {
+              role = 'super_admin';
+            }
+            
             const authUser: AuthUser = {
               uid: user.uid,
               email: user.email || '',
               displayName: user.displayName || undefined,
               photoURL: user.photoURL || undefined,
-              role: (doc?.role as any) || 'viewer',
+              role: role,
               createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
             };
             this.currentUserSubject.next(authUser);
@@ -120,12 +126,18 @@ export class AuthService {
           },
           error: () => {
             // Document doesn't exist, use default role
+            // But assign super_admin to test user
+            let role: 'super_admin' | 'admin' | 'editor' | 'viewer' = 'viewer';
+            if (user.email === 'lucas7hats@gmail.com') {
+              role = 'super_admin';
+            }
+            
             const authUser: AuthUser = {
               uid: user.uid,
               email: user.email || '',
               displayName: user.displayName || undefined,
               photoURL: user.photoURL || undefined,
-              role: 'viewer',
+              role: role,
               createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime) : undefined
             };
             this.currentUserSubject.next(authUser);
