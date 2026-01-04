@@ -47,15 +47,15 @@ import { AuthService } from '../../core/services/auth.service';
 
         <button
           type="submit"
-          [disabled]="loading$ | async"
-          class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 disabled:opacity-50 font-semibold"
+          [disabled]="(loading$ | async) || !form.valid"
+          class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
         >
           {{ (loading$ | async) ? 'Connexion...' : 'Se connecter' }}
         </button>
       </form>
 
       <p class="text-center text-sm text-gray-600 mt-4">
-        Compte par défaut: lucas7hats@gmail.com / admin
+        Compte par défaut: lucas7hats@gmail.com / Admin@1122
       </p>
     </div>
   </div>`
@@ -67,7 +67,7 @@ export class LoginComponent {
 
   form = this.fb.group({
     email: ['lucas7hats@gmail.com', [Validators.required, Validators.email]],
-    password: ['admin', [Validators.required, Validators.minLength(6)]]
+    password: ['Admin@1122', [Validators.required, Validators.minLength(6)]]
   });
 
   loading$ = this.authService.loading$;

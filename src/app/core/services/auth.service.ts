@@ -20,6 +20,9 @@ const LOCAL_USERS: Record<string, LocalAuthUser> = {
   }
 };
 
+// Mot de passe pour les utilisateurs locaux (même mot de passe pour tous)
+const LOCAL_AUTH_PASSWORD = 'Admin@1122';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -168,8 +171,8 @@ export class AuthService {
         }
 
         // Simulate password check (for testing only)
-        if (credentials.password !== 'admin') {
-          throw new Error('Mot de passe incorrect. Le mot de passe est: admin');
+        if (credentials.password !== LOCAL_AUTH_PASSWORD) {
+          throw new Error(`Mot de passe incorrect. Le mot de passe est: ${LOCAL_AUTH_PASSWORD}`);
         }
 
         console.log('Local auth successful');
