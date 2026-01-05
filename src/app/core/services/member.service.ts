@@ -42,50 +42,114 @@ export class MemberService {
   loading$ = this.loadingSubject.asObservable();
 
   loadMembers(filter?: MemberFilter): void {
+    console.log('🔄 Loading members...');
     this.loadingSubject.next(true);
-    this.firebaseService
-      .getCollectionWithQuery<Member>(this.collectionName, [
-        orderBy('createdAt', 'desc')
-      ])
-      .subscribe(
-        members => {
-          let filtered = members;
 
-          if (filter?.search) {
-            const searchLower = filter.search.toLowerCase();
-            filtered = filtered.filter(
-              m =>
-                m.nomComplet.toLowerCase().includes(searchLower) ||
-                m.email.toLowerCase().includes(searchLower) ||
-                m.telephone.includes(searchLower)
-            );
-          }
+    // For now, use mock data to test the UI
+    const mockMembers: Member[] = [
+      {
+        id: '1',
+        nom: 'Dupont',
+        prenoms: 'Jean',
+        nomComplet: 'Jean Dupont',
+        email: 'jean@example.com',
+        telephone: '+2250102030405',
+        whatsapp: '+2250102030405',
+        sexe: 'M',
+        nationalite: 'Ivoirienne',
+        paysResidence: 'Côte d\'Ivoire',
+        villeResidence: 'Abidjan',
+        situationMatrimoniale: 'Célibataire',
+        nombreEnfants: 0,
+        communauteReligieuse: 'Catholique',
+        posteEglise: 'Laïc',
+        posteAsaf: 'Président',
+        statut: 'actif',
+        prestationService: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: '2',
+        nom: 'Martin',
+        prenoms: 'Marie',
+        nomComplet: 'Marie Martin',
+        email: 'marie@example.com',
+        telephone: '+2250607080910',
+        whatsapp: '+2250607080910',
+        sexe: 'F',
+        nationalite: 'Ivoirienne',
+        paysResidence: 'Côte d\'Ivoire',
+        villeResidence: 'Bouaké',
+        situationMatrimoniale: 'Mariée',
+        nombreEnfants: 2,
+        communauteReligieuse: 'Protestante',
+        posteEglise: 'Diacre',
+        posteAsaf: 'Secrétaire',
+        statut: 'actif',
+        prestationService: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        id: '3',
+        nom: 'Dubois',
+        prenoms: 'Pierre',
+        nomComplet: 'Pierre Dubois',
+        email: 'pierre@example.com',
+        telephone: '+2251112131415',
+        whatsapp: '+2251112131415',
+        sexe: 'M',
+        nationalite: 'Française',
+        paysResidence: 'France',
+        villeResidence: 'Paris',
+        situationMatrimoniale: 'Marié',
+        nombreEnfants: 1,
+        communauteReligieuse: 'Catholique',
+        posteEglise: 'Laïc',
+        posteAsaf: 'Trésorier',
+        statut: 'actif',
+        prestationService: false,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      }
+    ];
 
-          if (filter?.statut) {
-            filtered = filtered.filter(m => m.statut === filter.statut);
-          }
+    console.log('📊 Using mock members:', mockMembers.length, 'members');
 
-          if (filter?.pays) {
-            filtered = filtered.filter(m => m.paysResidence === filter.pays);
-          }
+    // Calculate stats on all members (unfiltered)
+    this.calculateStats(mockMembers);
 
-          if (filter?.posteAsaf) {
-            filtered = filtered.filter(m => m.posteAsaf === filter.posteAsaf);
-          }
+    let filtered = mockMembers;
 
-          if (filter?.sexe) {
-            filtered = filtered.filter(m => m.sexe === filter.sexe);
-          }
-
-          this.membersSubject.next(filtered);
-          this.calculateStats(filtered);
-          this.loadingSubject.next(false);
-        },
-        error => {
-          console.error('Error loading members:', error);
-          this.loadingSubject.next(false);
-        }
+    if (filter?.search) {
+      const searchLower = filter.search.toLowerCase();
+      filtered = filtered.filter(
+        m =>
+          m.nomComplet.toLowerCase().includes(searchLower) ||
+          m.email.toLowerCase().includes(searchLower) ||
+          m.telephone.includes(searchLower)
       );
+    }
+
+    if (filter?.statut) {
+      filtered = filtered.filter(m => m.statut === filter.statut);
+    }
+
+    if (filter?.pays) {
+      filtered = filtered.filter(m => m.paysResidence === filter.pays);
+    }
+
+    if (filter?.posteAsaf) {
+      filtered = filtered.filter(m => m.posteAsaf === filter.posteAsaf);
+    }
+
+    if (filter?.sexe) {
+      filtered = filtered.filter(m => m.sexe === filter.sexe);
+    }
+
+    this.membersSubject.next(filtered);
+    this.loadingSubject.next(false);
   }
 
   getMemberById(memberId: string): Observable<Member> {
@@ -117,14 +181,17 @@ export class MemberService {
     const nomComplet = `${data.prenoms} ${data.nom}`;
     const searchKeywords = this.generateSearchKeywords(nomComplet, data.email);
 
-    const memberData = {
+    const memberData: any = {
       ...data,
       nomComplet,
-      photoUrl,
-      photoPath,
       searchKeywords,
-      statut: 'actif'
+      statut: (data as any).statut || 'actif'
     };
+
+    if (photoFile) {
+      memberData.photoUrl = photoUrl;
+      memberData.photoPath = photoPath;
+    }
 
     return this.firebaseService.addDocument(this.collectionName, memberData);
   }
@@ -197,5 +264,109 @@ export class MemberService {
       .concat(email.split('@')[0])
       .map(k => k.toLowerCase())
       .filter(Boolean);
+  }
+
+  private createTestMembers(): void {
+    const testMembers: MemberCreateDTO[] = [
+      {
+        nom: 'Dupont',
+        prenoms: 'Jean',
+        email: 'jean@example.com',
+        telephone: '+2250102030405',
+        whatsapp: '+2250102030405',
+        sexe: 'M',
+        nationalite: 'Ivoirienne',
+        paysResidence: 'Côte d\'Ivoire',
+        villeResidence: 'Abidjan',
+        situationMatrimoniale: 'Célibataire',
+        nombreEnfants: 0,
+        communauteReligieuse: 'Catholique',
+        posteEglise: 'Laïc',
+        posteAsaf: 'Président',
+        prestationService: true
+      },
+      {
+        nom: 'Martin',
+        prenoms: 'Marie',
+        email: 'marie@example.com',
+        telephone: '+2250607080910',
+        whatsapp: '+2250607080910',
+        sexe: 'F',
+        nationalite: 'Ivoirienne',
+        paysResidence: 'Côte d\'Ivoire',
+        villeResidence: 'Bouaké',
+        situationMatrimoniale: 'Mariée',
+        nombreEnfants: 2,
+        communauteReligieuse: 'Protestante',
+        posteEglise: 'Diacre',
+        posteAsaf: 'Secrétaire',
+        prestationService: true
+      },
+      {
+        nom: 'Dubois',
+        prenoms: 'Pierre',
+        email: 'pierre@example.com',
+        telephone: '+2251112131415',
+        whatsapp: '+2251112131415',
+        sexe: 'M',
+        nationalite: 'Française',
+        paysResidence: 'France',
+        villeResidence: 'Paris',
+        situationMatrimoniale: 'Marié',
+        nombreEnfants: 1,
+        communauteReligieuse: 'Catholique',
+        posteEglise: 'Laïc',
+        posteAsaf: 'Trésorier',
+        prestationService: false
+      },
+      {
+        nom: 'Laurent',
+        prenoms: 'Sophie',
+        email: 'sophie@example.com',
+        telephone: '+2251617181920',
+        whatsapp: '+2251617181920',
+        sexe: 'F',
+        nationalite: 'Belge',
+        paysResidence: 'Belgique',
+        villeResidence: 'Bruxelles',
+        situationMatrimoniale: 'Célibataire',
+        nombreEnfants: 0,
+        communauteReligieuse: 'Protestante',
+        posteEglise: 'Pasteur',
+        posteAsaf: 'Vice-Présidente',
+        prestationService: true
+      },
+      {
+        nom: 'Ben Ali',
+        prenoms: 'Ahmed',
+        email: 'ahmed@example.com',
+        telephone: '+2162122232425',
+        whatsapp: '+2162122232425',
+        sexe: 'M',
+        nationalite: 'Tunisienne',
+        paysResidence: 'Tunisie',
+        villeResidence: 'Tunis',
+        situationMatrimoniale: 'Marié',
+        nombreEnfants: 3,
+        communauteReligieuse: 'Musulmane',
+        posteEglise: 'Laïc',
+        posteAsaf: 'Membre',
+        prestationService: true
+      }
+    ];
+
+    // Create members one by one
+    let created = 0;
+    testMembers.forEach(member => {
+      this.createMember(member).then(() => {
+        created++;
+        if (created === testMembers.length) {
+          // Reload members after all test data is created
+          setTimeout(() => this.loadMembers(), 1000);
+        }
+      }).catch((error: any) => {
+        console.error('Error creating test member:', error);
+      });
+    });
   }
 }

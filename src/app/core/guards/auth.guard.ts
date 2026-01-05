@@ -26,9 +26,12 @@ export const adminGuard: CanActivateFn = (route, state) => {
   return authService.isAdmin$.pipe(
     take(1),
     map(isAdmin => {
+      console.log('AdminGuard: Checking admin access, isAdmin:', isAdmin);
       if (isAdmin) {
+        console.log('AdminGuard: Access granted');
         return true;
       }
+      console.log('AdminGuard: Access denied, redirecting to unauthorized');
       router.navigate(['/unauthorized']);
       return false;
     })

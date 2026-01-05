@@ -33,7 +33,7 @@ import {
   User
 } from '@angular/fire/auth';
 import { Observable, BehaviorSubject, from, throwError } from 'rxjs';
-import { map, catchError } from 'rxjs/operators';
+import { map, catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -193,12 +193,24 @@ export class FirebaseService {
   }
 
   getCurrentUser(): Observable<User | null> {
-    return new Observable(observer => {
+    return new Observable<User | null>(observer => {
       try {
-        onAuthStateChanged(this.auth, observer);
+        const unsubscribe = onAuthStateChanged(this.auth, (user) => {
+          observer.next(user);
+        }, (error) => {
+          console.warn('Firebase auth state change error:', error);
+          observer.error(error);
+        });
+
+        // Return cleanup function
+        return () => {
+          console.log('FirebaseService: Unsubscribing from auth state changes');
+          unsubscribe();
+        };
       } catch (err) {
-        console.warn('Error getting current user:', err);
-        observer.next(null);
+        console.warn('Error setting up auth state listener:', err);
+        observer.error(err);
+        return () => {}; // Empty cleanup function
       }
     });
   }

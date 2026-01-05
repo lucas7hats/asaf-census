@@ -82,7 +82,7 @@
                   *ngIf="!member.photoUrl"
                   class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center"
                 >
-                  📷
+                  <ng-icon name="heroCamera" class="h-5 w-5 text-gray-600"></ng-icon>
                 </div>
               </td>
               <td class="px-6 py-4 font-medium">{{ member.nomComplet }}</td>
@@ -100,14 +100,16 @@
               <td class="px-6 py-4 text-sm space-x-2">
                 <a
                   [routerLink]="['/admin/members', member.id]"
-                  class="text-orange-600 hover:text-orange-800"
+                  class="text-orange-600 hover:text-orange-800 flex items-center gap-1"
                 >
+                  <ng-icon name="heroEye" class="h-4 w-4"></ng-icon>
                   Voir
                 </a>
                 <button
                   (click)="deleteMember(member.id)"
-                  class="text-red-600 hover:text-red-800"
+                  class="text-red-600 hover:text-red-800 flex items-center gap-1"
                 >
+                  <ng-icon name="heroTrash" class="h-4 w-4"></ng-icon>
                   Supprimer
                 </button>
               </td>

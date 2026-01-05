@@ -17,6 +17,11 @@ const LOCAL_USERS: Record<string, LocalAuthUser> = {
     uid: 'user-lucas7hats',
     email: 'lucas7hats@gmail.com',
     role: 'super_admin'
+  },
+  'christianlucasdje@gmail.com': {
+    uid: 'user-christian',
+    email: 'christianlucasdje@gmail.com',
+    role: 'super_admin'
   }
 };
 
@@ -37,12 +42,13 @@ export class AuthService {
   isAuthenticated$ = this.currentUser$.pipe(map(user => !!user));
 
   isAdmin$ = this.currentUser$.pipe(
-    map(
-      user =>
-        user?.role === 'super_admin' ||
+    map(user => {
+      const isAdmin = user?.role === 'super_admin' ||
         user?.role === 'admin' ||
-        user?.role === 'editor'
-    )
+        user?.role === 'editor';
+      console.log('AuthService: isAdmin check for user:', user?.email, 'role:', user?.role, 'isAdmin:', isAdmin);
+      return isAdmin;
+    })
   );
 
   canEdit$ = this.currentUser$.pipe(
@@ -54,47 +60,60 @@ export class AuthService {
   }
 
   private initializeAuth(): void {
+    console.log('AuthService: Initializing auth state listener');
+
     try {
+      // Listen to Firebase auth state changes continuously
       this.firebaseService.getCurrentUser().subscribe({
         next: user => {
+          console.log('AuthService: Firebase auth state changed:', user?.email || 'null');
           if (user) {
             this.loadUserRole(user);
           } else {
-            // Check localStorage for local auth
+            // Check localStorage for persisted auth state
             const savedUser = localStorage.getItem('asaf_user');
             if (savedUser) {
               try {
                 const authUser = JSON.parse(savedUser) as AuthUser;
+                console.log('AuthService: Restoring user from localStorage:', authUser.email);
                 this.currentUserSubject.next(authUser);
               } catch (e) {
+                console.log('AuthService: Error parsing saved user, clearing localStorage');
+                localStorage.removeItem('asaf_user');
                 this.currentUserSubject.next(null);
               }
+            } else {
+              console.log('AuthService: No user in Firebase or localStorage');
+              this.currentUserSubject.next(null);
             }
           }
         },
         error: err => {
-          console.error('Firebase getCurrentUser error:', err);
-          // Check localStorage on Firebase error
+          console.error('AuthService: Firebase auth error:', err);
+          // Fallback to localStorage
           const savedUser = localStorage.getItem('asaf_user');
           if (savedUser) {
             try {
               const authUser = JSON.parse(savedUser) as AuthUser;
+              console.log('AuthService: Using localStorage fallback:', authUser.email);
               this.currentUserSubject.next(authUser);
             } catch (e) {
+              localStorage.removeItem('asaf_user');
               this.currentUserSubject.next(null);
             }
           }
         }
       });
     } catch (err) {
-      console.error('Auth initialization error:', err);
-      // Check localStorage on init error
+      console.error('AuthService: Auth initialization error:', err);
+      // Final fallback to localStorage
       const savedUser = localStorage.getItem('asaf_user');
       if (savedUser) {
         try {
           const authUser = JSON.parse(savedUser) as AuthUser;
           this.currentUserSubject.next(authUser);
         } catch (e) {
+          localStorage.removeItem('asaf_user');
           this.currentUserSubject.next(null);
         }
       }
@@ -109,7 +128,7 @@ export class AuthService {
           next: doc => {
             // Hardcode super_admin role for test user
             let role = doc?.role as any || 'viewer';
-            if (user.email === 'lucas7hats@gmail.com') {
+            if (user.email === 'lucas7hats@gmail.com' || user.email === 'christianlucasdje@gmail.com') {
               role = 'super_admin';
             }
             
@@ -128,7 +147,7 @@ export class AuthService {
             // Document doesn't exist, use default role
             // But assign super_admin to test user
             let role: 'super_admin' | 'admin' | 'editor' | 'viewer' = 'viewer';
-            if (user.email === 'lucas7hats@gmail.com') {
+            if (user.email === 'lucas7hats@gmail.com' || user.email === 'christianlucasdje@gmail.com') {
               role = 'super_admin';
             }
             

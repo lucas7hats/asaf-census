@@ -9,6 +9,30 @@ import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { getStorage, provideStorage } from '@angular/fire/storage';
 import { getAuth, provideAuth } from '@angular/fire/auth';
+import { NgIconsModule } from '@ng-icons/core';
+import {
+  heroUsers,
+  heroChartBar,
+  heroDocumentText,
+  heroPhoto,
+  heroDocumentChartBar,
+  heroInformationCircle,
+  heroExclamationTriangle,
+  heroCamera,
+  heroEye,
+  heroTrash,
+  heroUser,
+  heroMapPin,
+  heroPhone,
+  heroEnvelope,
+  heroHeart,
+  heroBriefcase,
+  heroCheckCircle,
+  heroExclamationCircle,
+  heroArrowLeft,
+  heroMagnifyingGlass,
+  heroChevronDown
+} from '@ng-icons/heroicons/outline';
 
 import { routes } from './app.routes';
 
@@ -30,7 +54,32 @@ export const appConfig: ApplicationConfig = {
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
     provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),
-    provideStorage(() => getStorage())
+    provideStorage(() => getStorage()),
+    importProvidersFrom(
+      NgIconsModule.withIcons({
+        heroUsers,
+        heroChartBar,
+        heroDocumentText,
+        heroPhoto,
+        heroDocumentChartBar,
+        heroInformationCircle,
+        heroExclamationTriangle,
+        heroCamera,
+        heroEye,
+        heroTrash,
+        heroUser,
+        heroMapPin,
+        heroPhone,
+        heroEnvelope,
+        heroHeart,
+        heroBriefcase,
+        heroCheckCircle,
+        heroExclamationCircle,
+        heroArrowLeft,
+        heroMagnifyingGlass,
+        heroChevronDown
+      })
+    )
   ]
 };
 

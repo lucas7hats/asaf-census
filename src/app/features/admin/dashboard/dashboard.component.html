@@ -6,11 +6,17 @@
       <div class="text-3xl font-bold text-gray-900">
         {{ (stats$ | async)?.totalMembers || 0 }}
       </div>
+      <div class="text-xs text-gray-500 mt-1">
+        +{{ (stats$ | async)?.activeMembers || 0 }} actifs
+      </div>
     </div>
     <div class="bg-white rounded-lg shadow p-6">
       <div class="text-sm text-gray-600">Actifs</div>
       <div class="text-3xl font-bold text-green-600">
         {{ (stats$ | async)?.activeMembers || 0 }}
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+        {{ ((stats$ | async)?.activeMembers || 0) / ((stats$ | async)?.totalMembers || 1) * 100 | number:'1.0-1' }}% du total
       </div>
     </div>
     <div class="bg-white rounded-lg shadow p-6">
@@ -18,11 +24,39 @@
       <div class="text-3xl font-bold text-blue-600">
         {{ (stats$ | async)?.maleCount || 0 }}
       </div>
+      <div class="text-xs text-gray-500 mt-1">
+        {{ ((stats$ | async)?.maleCount || 0) / ((stats$ | async)?.totalMembers || 1) * 100 | number:'1.0-1' }}% du total
+      </div>
     </div>
     <div class="bg-white rounded-lg shadow p-6">
       <div class="text-sm text-gray-600">Femmes</div>
       <div class="text-3xl font-bold text-pink-600">
         {{ (stats$ | async)?.femaleCount || 0 }}
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+        {{ ((stats$ | async)?.femaleCount || 0) / ((stats$ | async)?.totalMembers || 1) * 100 | number:'1.0-1' }}% du total
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Message when no members -->
+  <div *ngIf="(stats$ | async)?.totalMembers === 0" class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+    <div class="flex items-center">
+      <div class="flex-shrink-0">
+        <ng-icon name="heroInformationCircle" class="h-5 w-5 text-blue-400"></ng-icon>
+      </div>
+      <div class="ml-3">
+        <h3 class="text-sm font-medium text-blue-800">
+          Aucun membre enregistré
+        </h3>
+        <div class="mt-2 text-sm text-blue-700">
+          <p>
+            Les membres doivent remplir le formulaire de recensement pour apparaître dans le système.
+            <a href="/form" target="_blank" class="font-medium underline text-blue-700 hover:text-blue-600">
+              Accéder au formulaire →
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -32,8 +66,35 @@
     <!-- Gender Distribution -->
     <div class="bg-white rounded-lg shadow p-6">
       <h3 class="text-lg font-semibold mb-4">Répartition par Sexe</h3>
-      <div class="flex items-center justify-center h-64 text-gray-500">
-        [Graphique doughnut - Configuration avec ngx-charts]
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium">Hommes</span>
+          <div class="flex items-center space-x-2">
+            <div class="w-32 bg-gray-200 rounded-full h-4">
+              <div
+                class="bg-blue-600 h-4 rounded-full"
+                [style.width.%]="((stats$ | async)?.maleCount || 0) / ((stats$ | async)?.totalMembers || 1) * 100"
+              ></div>
+            </div>
+            <span class="text-sm text-gray-600 w-12 text-right">
+              {{ (stats$ | async)?.maleCount || 0 }}
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium">Femmes</span>
+          <div class="flex items-center space-x-2">
+            <div class="w-32 bg-gray-200 rounded-full h-4">
+              <div
+                class="bg-pink-600 h-4 rounded-full"
+                [style.width.%]="((stats$ | async)?.femaleCount || 0) / ((stats$ | async)?.totalMembers || 1) * 100"
+              ></div>
+            </div>
+            <span class="text-sm text-gray-600 w-12 text-right">
+              {{ (stats$ | async)?.femaleCount || 0 }}
+            </span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -49,6 +110,64 @@
             </span>
           </div>
         </ng-container>
+        <div *ngIf="topPosts.length === 0" class="text-center text-gray-500 py-4">
+          Aucun poste défini
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Stats -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Top Countries -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="text-lg font-semibold mb-4">Répartition par Pays</h3>
+      <div class="space-y-3">
+        <ng-container *ngFor="let country of countryStats">
+          <div class="flex justify-between items-center">
+            <span class="text-sm">{{ country.name }}</span>
+            <div class="flex items-center space-x-2">
+              <div class="w-20 bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-green-600 h-2 rounded-full"
+                  [style.width.%]="country.value / ((stats$ | async)?.totalMembers || 1) * 100"
+                ></div>
+              </div>
+              <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-semibold">
+                {{ country.value }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+        <div *ngIf="countryStats.length === 0" class="text-center text-gray-500 py-4">
+          Aucune donnée disponible
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Distribution -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="text-lg font-semibold mb-4">Répartition par Statut</h3>
+      <div class="space-y-3">
+        <ng-container *ngFor="let status of statusStats">
+          <div class="flex justify-between items-center">
+            <span class="text-sm">{{ status.name }}</span>
+            <div class="flex items-center space-x-2">
+              <div class="w-20 bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-purple-600 h-2 rounded-full"
+                  [style.width.%]="status.value / ((stats$ | async)?.totalMembers || 1) * 100"
+                ></div>
+              </div>
+              <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs font-semibold">
+                {{ status.value }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+        <div *ngIf="statusStats.length === 0" class="text-center text-gray-500 py-4">
+          Aucune donnée disponible
+        </div>
       </div>
     </div>
   </div>
@@ -78,11 +197,13 @@
                   [class]="
                     member.statut === 'actif'
                       ? 'bg-green-100 text-green-800'
+                      : member.statut === 'en_attente'
+                      ? 'bg-yellow-100 text-yellow-800'
                       : 'bg-gray-100 text-gray-800'
                   "
                   class="px-2 py-1 rounded text-xs font-semibold"
                 >
-                  {{ member.statut }}
+                  {{ member.statut === 'en_attente' ? 'En attente' : member.statut }}
                 </span>
               </td>
               <td class="py-2 px-2">
@@ -99,4 +220,28 @@
       </table>
     </div>
   </div>
+
+  <!-- Pending Members Alert -->
+  <ng-container *ngIf="stats$ | async as stats">
+    <div *ngIf="stats.byStatus && stats.byStatus['en_attente'] > 0" class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <ng-icon name="heroExclamationTriangle" class="h-5 w-5 text-yellow-400"></ng-icon>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-yellow-800">
+            Membres en attente de validation
+          </h3>
+          <div class="mt-2 text-sm text-yellow-700">
+            <p>
+              {{ stats.byStatus['en_attente'] || 0 }} membre(s) attendent votre validation.
+              <a [routerLink]="['/admin/members']" [queryParams]="{ statut: 'en_attente' }" class="font-medium underline text-yellow-700 hover:text-yellow-600">
+                Voir la liste →
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
 </div>

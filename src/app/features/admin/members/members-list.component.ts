@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MemberService } from '../../../core/services/member.service';
 import { MemberFilter } from '../../../core/models/member.model';
+import { NgIconsModule } from '@ng-icons/core';
 
 @Component({
   selector: 'app-members-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, NgIconsModule],
   templateUrl: './members-list.component.html'
 })
 export class MembersListComponent implements OnInit {
